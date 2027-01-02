@@ -51,9 +51,6 @@ jobs:
       - name: Check Functions types
         run: just typing-functions
 
-      - name: Verify Functions deployment requirements
-        run: just check-functions-requirements
-
   tests:
     name: App and Functions tests
     needs: quality

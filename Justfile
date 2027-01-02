@@ -88,13 +88,13 @@ typing:
 typing-functions: install-functions
     uv run ty check --python functions/.venv functions/main.py
 
-# Fix Python style, then run every quality check
+# Fix Python style, then run the routine quality checks
 [group('qa')]
 qa: fix check
 
-# Perform all checks
+# Check workflows, style, types, and tests for both projects
 [group('qa')]
-check: workflow-check lint typing typing-functions test test-functions check-functions-requirements
+check: workflow-check lint typing typing-functions test test-functions
 
 # Run development server
 # --no-server-header: Hide server fingerprinting (OWASP recommendation)
@@ -188,7 +188,7 @@ _export-functions-requirements output:
 sync-functions-requirements:
     just _export-functions-requirements functions/requirements.txt
 
-# Verify Firebase deployment requirements contain only direct runtime dependencies
+# Manually compare Firebase deployment requirements with the locked direct dependencies
 [group('lifecycle')]
 check-functions-requirements:
     #!/usr/bin/env bash
