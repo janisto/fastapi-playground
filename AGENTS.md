@@ -131,6 +131,9 @@ their own projects. Do not require GCP access or deployed verification for repos
   updates; document upstream runtime or dependency constraints once and continue independent modernization. Do not
   downgrade Python, force incompatible dependency overrides, or add replacement alert bots to work around upstream
   limitations. Do not add GitHub Actions schedules or increase update frequency without explicit user permission.
+- Run dependency advisory scans manually. Keep them out of GitHub Actions,
+  including recipes invoked by workflows. Findings unrelated to a pull request
+  can otherwise block Dependabot minor and patch fixes.
 - Keep auto-merge limited to verified Dependabot minor/patch updates behind required checks. Handle old excluded-tool
   PRs once; do not duplicate Dependabot ignore rules with package filters, enablement triggers, state queries, or
   revocation steps.
