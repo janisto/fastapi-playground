@@ -173,9 +173,11 @@ just test-functions
 just check
 ```
 
-`just check` verifies both projects, including the lean Functions deployment requirements. `just update` upgrades the
-root and Functions lockfiles and regenerates `functions/requirements.txt` with `uv export`, restricted by
-`--only-emit-package` to the direct runtime packages. Never use an unrestricted export: Firebase resolves transitive
+`just check` verifies workflows, style, types, and tests for both projects. Run `just check-functions-requirements`
+manually when reviewing Functions dependency changes or before deploying the example. Dependabot can update the
+deployment pins independently of the Functions lockfile, so keep the export comparison out of GitHub Actions and
+routine QA. `just update` upgrades both lockfiles and regenerates `functions/requirements.txt` with `uv export`,
+restricted by `--only-emit-package` to the direct runtime packages. Never use an unrestricted export: Firebase resolves transitive
 dependencies during deployment, and listing them would create a noisy duplicate lockfile. When adding or removing a
 direct Functions dependency, update both `functions/pyproject.toml` and the exporter package list in `Justfile`, then run
 `just sync-functions-requirements`. Both project manifests enforce the minimum supported uv version while allowing newer

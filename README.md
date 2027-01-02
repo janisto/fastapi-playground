@@ -321,8 +321,7 @@ just cov                # Generate HTML and JSON coverage reports
 ```
 
 `just qa` checks workflows, Ruff, app and Functions types, application unit/integration tests, isolated Functions
-tests, and the generated deployment requirements. `just check` is the non-fixing gate. Neither starts emulators
-or runs emulator E2E tests.
+tests. `just check` is the non-fixing gate. Neither starts emulators or runs emulator E2E tests.
 
 For all test tiers, keep `just emulators` running in one terminal and run `just test-all` in another. This executes
 application unit/integration tests, real local Firebase E2E tests, and isolated Functions tests in separate
@@ -346,7 +345,8 @@ real container smoke check; it does not run the Firebase emulator suite.
 | `just test-e2e` | Firebase emulator E2E tests |
 | `just test-all` | All test tiers |
 | `just cov` | Coverage report (html/json) |
-| `just check` | Non-fixing workflow, lint, app/Functions type and test, and deployment-export checks |
+| `just check` | Non-fixing workflow, lint, type, and test checks for both projects |
+| `just check-functions-requirements` | Manually verify the Functions deployment export against its lockfile |
 | `just emulators` | Start Firebase emulators for E2E |
 
 Run `just` to see all available commands. The emulator and container checks remain separate from `just qa`.
@@ -449,6 +449,7 @@ Recheck the relevant prerequisites before using the future [Functions instructio
 without downgrading the repository target.
 
 ```bash
+just check-functions-requirements
 cd functions
 uv venv --python 3.15 venv
 uv pip install --python venv/bin/python -r requirements.txt

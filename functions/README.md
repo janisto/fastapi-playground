@@ -84,7 +84,8 @@ dependencies through the intentionally lean `functions/requirements.txt`. It pin
 versions from `functions/uv.lock`; Firebase resolves transitive dependencies during deployment. `just update` refreshes
 both lockfiles and regenerates the file through a restricted `uv export`. When adding or removing a direct dependency,
 update the exporter package list in `Justfile`, then run `just sync-functions-requirements`.
-`just check-functions-requirements` verifies the file has not drifted or expanded into an unrestricted export.
+Run `just check-functions-requirements` manually when reviewing Functions dependency changes and before deployment.
+It compares the deployment file with the locked direct dependencies.
 
 ## Run with the Functions emulator
 
@@ -118,6 +119,7 @@ Follow [GCP.md](../GCP.md) for project setup, billing, APIs, deployment permissi
 these commands.
 
 ```bash
+just check-functions-requirements
 cd functions
 uv venv --python 3.15 venv
 uv pip install --python venv/bin/python -r requirements.txt
